@@ -34,6 +34,29 @@ for (int i = 0; i < flights.Length; i++)
     Console.WriteLine("{0,-20} | {1,-12} | {2,-15}", flights[i].Destination, flights[i].FlightNumber, flights[i].PlaneType);
 }
 
+// Рейс нөмірі бойынша өсу ретімен сұрыптау (көпіршікті сұрыптау)
+for (int i = 0; i < flights.Length - 1; i++)
+{
+    for (int j = 0; j < flights.Length - 1 - i; j++)
+    {
+        if (flights[j].FlightNumber > flights[j + 1].FlightNumber)
+        {
+            AEROFLOT temp = flights[j];
+            flights[j] = flights[j + 1];
+            flights[j + 1] = temp;
+        }
+    }
+}
+
+Console.WriteLine();
+Console.WriteLine("Рейс нөмірі бойынша сұрыпталған рейстер:");
+Console.WriteLine("{0,-20} | {1,-12} | {2,-15}", "Баратын пункті", "Рейс нөмірі", "Ұшақ типі");
+Console.WriteLine(new string('-', 53));
+for (int i = 0; i < flights.Length; i++)
+{
+    Console.WriteLine("{0,-20} | {1,-12} | {2,-15}", flights[i].Destination, flights[i].FlightNumber, flights[i].PlaneType);
+}
+
 struct AEROFLOT
 {
     public string Destination;  // баратын пункті
