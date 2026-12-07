@@ -3,6 +3,37 @@
 
 AEROFLOT[] flights = new AEROFLOT[5];
 
+Console.WriteLine("5 рейс туралы мәліметтерді енгізіңіз.");
+
+for (int i = 0; i < flights.Length; i++)
+{
+    Console.WriteLine();
+    Console.WriteLine("{0}-рейс:", i + 1);
+
+    Console.Write("Баратын пункті: ");
+    flights[i].Destination = Console.ReadLine() ?? "";
+
+    Console.Write("Рейс нөмірі: ");
+    int number;
+    while (!int.TryParse(Console.ReadLine(), out number) || number <= 0)
+    {
+        Console.Write("Қате! Оң бүтін сан енгізіңіз: ");
+    }
+    flights[i].FlightNumber = number;
+
+    Console.Write("Ұшақ типі: ");
+    flights[i].PlaneType = Console.ReadLine() ?? "";
+}
+
+Console.WriteLine();
+Console.WriteLine("Енгізілген рейстер:");
+Console.WriteLine("{0,-20} | {1,-12} | {2,-15}", "Баратын пункті", "Рейс нөмірі", "Ұшақ типі");
+Console.WriteLine(new string('-', 53));
+for (int i = 0; i < flights.Length; i++)
+{
+    Console.WriteLine("{0,-20} | {1,-12} | {2,-15}", flights[i].Destination, flights[i].FlightNumber, flights[i].PlaneType);
+}
+
 struct AEROFLOT
 {
     public string Destination;  // баратын пункті
