@@ -34,6 +34,54 @@ for (int i = 0; i < flights.Length; i++)
     Console.WriteLine("{0,-20} | {1,-12} | {2,-15}", flights[i].Destination, flights[i].FlightNumber, flights[i].PlaneType);
 }
 
+// Рейс нөмірі бойынша өсу ретімен сұрыптау (көпіршікті сұрыптау)
+for (int i = 0; i < flights.Length - 1; i++)
+{
+    for (int j = 0; j < flights.Length - 1 - i; j++)
+    {
+        if (flights[j].FlightNumber > flights[j + 1].FlightNumber)
+        {
+            AEROFLOT temp = flights[j];
+            flights[j] = flights[j + 1];
+            flights[j + 1] = temp;
+        }
+    }
+}
+
+Console.WriteLine();
+Console.WriteLine("Рейс нөмірі бойынша сұрыпталған рейстер:");
+Console.WriteLine("{0,-20} | {1,-12} | {2,-15}", "Баратын пункті", "Рейс нөмірі", "Ұшақ типі");
+Console.WriteLine(new string('-', 53));
+for (int i = 0; i < flights.Length; i++)
+{
+    Console.WriteLine("{0,-20} | {1,-12} | {2,-15}", flights[i].Destination, flights[i].FlightNumber, flights[i].PlaneType);
+}
+
+// Баратын пункті бойынша іздеу
+Console.WriteLine();
+Console.Write("Іздейтін баратын пунктті енгізіңіз: ");
+string city = (Console.ReadLine() ?? "").Trim();
+
+bool found = false;
+for (int i = 0; i < flights.Length; i++)
+{
+    if (flights[i].Destination.Trim().ToLower() == city.ToLower())
+    {
+        if (!found)
+        {
+            Console.WriteLine("{0,-12} | {1,-15}", "Рейс нөмірі", "Ұшақ типі");
+            Console.WriteLine(new string('-', 30));
+        }
+        Console.WriteLine("{0,-12} | {1,-15}", flights[i].FlightNumber, flights[i].PlaneType);
+        found = true;
+    }
+}
+
+if (!found)
+{
+    Console.WriteLine("табылмады");
+}
+
 struct AEROFLOT
 {
     public string Destination;  // баратын пункті
