@@ -57,6 +57,31 @@ for (int i = 0; i < flights.Length; i++)
     Console.WriteLine("{0,-20} | {1,-12} | {2,-15}", flights[i].Destination, flights[i].FlightNumber, flights[i].PlaneType);
 }
 
+// Баратын пункті бойынша іздеу
+Console.WriteLine();
+Console.Write("Іздейтін баратын пунктті енгізіңіз: ");
+string city = (Console.ReadLine() ?? "").Trim();
+
+bool found = false;
+for (int i = 0; i < flights.Length; i++)
+{
+    if (flights[i].Destination.Trim().ToLower() == city.ToLower())
+    {
+        if (!found)
+        {
+            Console.WriteLine("{0,-12} | {1,-15}", "Рейс нөмірі", "Ұшақ типі");
+            Console.WriteLine(new string('-', 30));
+        }
+        Console.WriteLine("{0,-12} | {1,-15}", flights[i].FlightNumber, flights[i].PlaneType);
+        found = true;
+    }
+}
+
+if (!found)
+{
+    Console.WriteLine("табылмады");
+}
+
 struct AEROFLOT
 {
     public string Destination;  // баратын пункті
